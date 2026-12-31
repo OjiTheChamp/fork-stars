@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Family Health League</title>
+<title>Fork Stars</title>
 <meta name="robots" content="noindex">
 <style>
 :root{--bg:#f4f6fb;--card:#fff;--ink:#1c2233;--mute:#6b7388;--line:#e2e6f0;--c:#e8772e;--ok:#1f9d61;--on:#fff}
@@ -139,14 +139,14 @@ button,input,select{background:#fff;border-color:#e8d2b4;color:var(--ink)}
 <body>
 <div id="pantry" aria-hidden="true"></div><div id="fx" aria-hidden="true"></div>
 <main>
-<header class="hero"><h1>Family<br>Health League</h1><span class="steam" aria-hidden="true" style="--x:188px;--d:0s"></span><span class="steam" aria-hidden="true" style="--x:198px;--d:-0.9s"></span><span class="steam" aria-hidden="true" style="--x:210px;--d:-1.8s"></span><span class="dish" aria-hidden="true" style="--x:176px;--y:108px;--s:46px;--d:0s">🍲</span><span class="dish" aria-hidden="true" style="--x:122px;--y:108px;--s:36px;--d:-0.8s">🥗</span><span class="dish" aria-hidden="true" style="--x:238px;--y:114px;--s:32px;--d:-1.6s">🥭</span><span class="dish" aria-hidden="true" style="--x:84px;--y:110px;--s:28px;--d:-2.1s">🥕</span></header>
+<header class="hero"><h1>Fork<br>Stars</h1><span class="steam" aria-hidden="true" style="--x:188px;--d:0s"></span><span class="steam" aria-hidden="true" style="--x:198px;--d:-0.9s"></span><span class="steam" aria-hidden="true" style="--x:210px;--d:-1.8s"></span><span class="dish" aria-hidden="true" style="--x:176px;--y:108px;--s:46px;--d:0s">🍲</span><span class="dish" aria-hidden="true" style="--x:122px;--y:108px;--s:36px;--d:-0.8s">🥗</span><span class="dish" aria-hidden="true" style="--x:238px;--y:114px;--s:32px;--d:-1.6s">🥭</span><span class="dish" aria-hidden="true" style="--x:84px;--y:110px;--s:28px;--d:-2.1s">🥕</span></header>
 <div class="trio" id="who"></div>
 <div class="card mute" id="refs"><b>📚 Targets follow United Nations standards (WHO and FAO)</b><div>💪 Protein: <a href="https://pubmed.ncbi.nlm.nih.gov/18330140/" target="_blank" rel="noopener">WHO/FAO/UNU, Technical Report 935 (2007)</a></div><div>🦴 Calcium and 🩸 iron: <a href="https://www.fao.org/4/y2809e/y2809e0o.htm" target="_blank" rel="noopener">FAO/WHO, Vitamin and mineral requirements</a></div><div>🌾 Fibre, 🍭 sugar, 🧂 salt, 🧈 fats: <a href="https://www.who.int/news-room/fact-sheets/detail/healthy-diet" target="_blank" rel="noopener">WHO, Healthy diet</a></div><div>🏃 Activity: <a href="https://who.int/initiatives/behealthy/physical-activity" target="_blank" rel="noopener">WHO, Physical activity</a> (ages 5–17: 60 min a day; adults: 150–300 min a week)</div><div>💧 Water and 😴 sleep are general guides, not UN standards.</div></div>
 <div id="status">⏳ Connecting…</div>
 <div id="app" hidden>
 <div class="card" id="board"></div>
 <div class="card" id="score"></div>
-<div class="row"><select id="day" aria-label="Day"></select><span class="mute">🥦 Veg · 🚫🥚</span></div>
+<div class="row"><select id="day" aria-label="Day"></select><span class="mute" id="dietlab"></span></div>
 <div class="card" id="junk"></div>
 <h2>Food</h2><div id="meals"></div>
 <div class="card" id="totals"></div>
@@ -161,6 +161,7 @@ button,input,select{background:#fff;border-color:#e8d2b4;color:var(--ink)}
 <form id="mform" autocomplete="off">
 <b id="ftitle">➕ Add a person</b>
 <label>Name<input name="name" type="text" maxlength="20" required></label>
+<label>Food choice<select name="diet"><option value="veg">Vegetarian</option><option value="egg">Eggetarian</option><option value="non">Non-vegetarian</option><option value="vegan">Vegan</option></select></label>
 <div class="two"><label>Age (years)<input name="age" type="number" min="4" max="100" inputmode="numeric" required></label>
 <label>Sex<select name="sex" required><option value="">Choose</option><option value="f">Female</option><option value="m">Male</option></select></label>
 <label>Height (cm)<input name="h" type="number" min="80" max="230" inputmode="numeric" required></label>
@@ -168,6 +169,7 @@ button,input,select{background:#fff;border-color:#e8d2b4;color:var(--ink)}
 <div class="row"><button type="submit" id="fsave">Add person</button><button type="button" id="fcancel" hidden>Cancel edit</button></div>
 </form>
 </div>
+<div class="card" id="feedback"><b>💬 Got an idea to make Fork Stars better?</b><div class="mute">Suggestions and problems are welcome. The form is separate from your family’s data, so please don’t put names or health details in it.</div><p style="margin:10px 0 2px"><a href="https://forms.gle/3ASeURoojjpu1Dcy9" target="_blank" rel="noopener" style="display:inline-block;padding:9px 16px;border-radius:12px;background:#c93a22;color:#fff;font-weight:700;text-decoration:none">Suggest an improvement</a></p></div>
 <div class="card mute">🩺 A guide, not medical advice. Ask a doctor about children’s growth, health conditions, allergies, pregnancy, B12 and vitamin D. 🌫️ Cold or smoggy day: move indoors. 🍽️ Never skip meals to win.</div>
 </main>
 <script>
@@ -337,6 +339,26 @@ F.cranberry=['🔴','Dried cranberries','tsp',10,0,0.2,0.5];MIN.cranberry=[0.3,0
 F.chia=['⚫','Chia seeds (soaked)','tsp',19,0.7,1.4,0.5];MIN.chia=[25,0.3];GROUP.chia='n';
 F.magaz=['🍈','Muskmelon seeds','tsp',17,1,0.1,0.5];MIN.magaz=[2,0.2];GROUP.magaz='n';
 F.walnut[6]=0.5;F.dates[6]=0.5;
+const DIETS={veg:'🥦 Vegetarian',egg:'🥚 Eggetarian',non:'🍗 Non-vegetarian',vegan:'🌱 Vegan'};
+const diet=p=>(fam[p]&&DIETS[fam[p].diet])?fam[p].diet:'veg';
+/* id:[icon,name,unit,kcal,protein g,fibre g,step,group,calcium mg,iron mg] */
+const addFoods=o=>{for(const [k,[icon,name,unit,kcal,pro,fib,step,g,ca,fe]] of Object.entries(o)){F[k]=[icon,name,unit,kcal,pro,fib,step];MIN[k]=[ca,fe];GROUP[k]=g}};
+addFoods({
+ soycurd:['🥣','Soy curd','cup',80,5,1,.5,'d',150,1],soyyog:['🍓','Fruit soy yoghurt + seeds','bowl',170,6,3,.5,'d',150,1.3],
+ tofuroti:['🫓','Tofu stuffed roti','pc',200,8,3,.5,'g',60,2.4],tofuwrap:['🌯','Tofu veg wrap','pc',290,13,4,.5,'s',130,3],
+ oatsoy:['🥣','Oats porridge (soy milk)','bowl',200,8,4,.5,'g',200,2.2],
+ egg:['🥚','Boiled egg','pc',75,6.3,0,1,'e',28,.9],omelette:['🍳','Masala omelette (1 egg)','pc',110,7,.3,1,'e',35,1.1],
+ bhurji:['🍳','Egg bhurji (per egg)','egg',105,6.5,.3,1,'e',32,1],eggcurry:['🍛','Egg curry (2 eggs)','katori',220,13,1,.5,'e',70,2.2],
+ chickenc:['🍗','Chicken curry','katori',220,20,1,.5,'e',25,1.3],chickent:['🍗','Grilled chicken / tikka','g',1.7,.27,0,10,'e',.15,.01],
+ fishc:['🐟','Fish curry','katori',200,18,.5,.5,'e',60,1.2],fishg:['🐟','Grilled fish','g',1.3,.22,0,10,'e',.2,.01],
+ prawn:['🦐','Prawn curry','katori',180,18,.5,.5,'e',80,1.5],mutton:['🍖','Mutton curry','katori',290,20,1,.5,'e',25,2.6],
+ csoup:['🍲','Chicken soup','bowl',90,10,.5,.5,'e',20,.8],cwrap:['🌯','Chicken wrap','pc',320,20,3,.5,'e',80,2]});
+const NONVEG=new Set('egg omelette bhurji eggcurry chickenc chickent fishc fishg prawn mutton csoup cwrap friedchicken nuggets'.split(' '));
+const DAIRY=new Set(('milk curd paneer chaas raita yog dahi lassi cheese ghee matarpan kadhi proti dalmakhani wrap oats flakes tea coffee kheer halwa ladoo barfi gulab icecream chocolate shake cake pastry creambis donut biscuit sandwichj sandwich nachos pasta pizza burger').split(' '));
+const EGGS=new Set('egg omelette bhurji eggcurry'.split(' '));
+const eats=(p,k)=>{const d=diet(p);return d==='non'||(d==='egg'&&EGGS.has(k))||(!NONVEG.has(k)&&!(d==='vegan'&&DAIRY.has(k)))};
+F.tofu[1]='Tofu';
+
 /* junk food: each row is [icon,name,unit,kcal,protein g,fibre g,calcium mg,iron mg,added sugar g,sodium mg,saturated fat g]. Typical portions, estimates. */
 const JUNK={};
 const junkRow=(k,[icon,name,unit,kcal,pro,fib,ca,fe,sugar,na,fat],step=1)=>{F[k]=[icon,name,unit,kcal,pro,fib,step];MIN[k]=[ca,fe];GROUP[k]='j';JUNK[k]=[sugar,na,fat]};
@@ -353,9 +375,10 @@ jalebi:['🥨','Jalebi','pc',150,1,0,10,.3,18,10,3],gulab:['🟤','Gulab jamun',
 halwa:['🍮','Halwa','katori',300,4,2,40,1,25,30,7],kheer:['🍚','Kheer','katori',220,6,.5,180,.3,18,80,4],icecream:['🍨','Ice cream','scoop',140,2.5,0,90,.1,14,45,4.5],
 chocolate:['🍫','Chocolate','small bar',160,2,1,50,.6,15,25,5.5],candy:['🍬','Candy / toffee','pc',25,0,0,0,0,5,10,.2],sweetcereal:['🥣','Sugary cereal','bowl',180,3,1,20,3,12,160,.5],
 cola:['🥤','Cold drink','glass (250 ml)',105,0,0,5,0,26,25,0],juice:['🧃','Packaged juice','glass (250 ml)',120,.5,.2,20,.3,24,20,0],energy:['⚡','Energy drink','can',115,0,0,5,0,27,200,0],
-shake:['🥤','Thick shake','glass',350,8,1,250,.5,35,200,8]
+shake:['🥤','Thick shake','glass',350,8,1,250,.5,35,200,8],
+friedchicken:['🍗','Fried chicken','pc',250,15,.5,15,1,0,550,4],nuggets:['🍗','Chicken nuggets','pc',50,3,.2,3,.2,0,110,.7]
 }).forEach(([k,v])=>junkRow(k,v,k==='chips'||k==='namkeen'?.5:1));
-delete CAT.w;CAT.j=['🍟','Junk food'];GROUP.jaggery='s';
+delete CAT.w;CAT.e=['🥚','Egg, meat & fish'];CAT.j=['🍟','Junk food'];GROUP.jaggery='s';
 /* points lost per unit grow with sugar, salt and saturated fat; at most 30 a day */
 const pts=k=>Math.max(1,Math.round(JUNK[k][0]/5+JUNK[k][1]/200+JUNK[k][2]/2)),PENMAX=30;
 const LIMIT={kid:[20,1500,18],man:[25,2000,22],woman:[25,2000,20]};
@@ -379,19 +402,69 @@ function junkCard(){
  const inMeals=Object.entries(j.meal).map(([k,v])=>F[k][1]+' × '+v);if(inMeals.length)box.append(el('div','Also logged in meals: '+inMeals.join(', '),'mute'));
  const list=el('details'),grid=el('div',null,'foods jg');list.open=junkOpen;list.ontoggle=()=>{junkOpen=list.open};list.style.marginTop='10px';
  list.append(el('summary','➕ Log junk food eaten'));grid.style.marginTop='8px';
- Object.keys(JUNK).forEach(k=>{const [icon,name,unit,,,,step]=F[k],x=btn('',false,()=>save({junk:{[k]:num(((l.junk||{})[k]||0)+step)}}));
+ Object.keys(JUNK).filter(k=>eats(who,k)).forEach(k=>{const [icon,name,unit,,,,step]=F[k],x=btn('',false,()=>save({junk:{[k]:num(((l.junk||{})[k]||0)+step)}}));
   x.append(el('span',icon,'fi'),el('b',name),el('small','−'+pts(k)+' pts · '+unit));grid.append(x)});
  list.append(grid);box.append(list,el('div','Limits count junk food only. Sugar follows WHO’s tighter goal of under 5% of energy, sodium its under 2 g a day (less for children), saturated fat its under 10% of energy. Gram figures are approximations. At most '+PENMAX+' points can be lost in a day.','mute'));
 }
 /* nutrients: icon, name, unit, foods that give it */
 const NUT=[['💪','Protein','g',['soyac','paneer','dal','curd','chana','milk']],['🦴','Calcium','mg',['ragi','milk','curd','paneer','til','saag']],['🩸','Iron','mg',['soya','chole','saag','poha','rajma','ragi']],['🌾','Fibre','g',['guava','rajma','sprouts','chole','ragi','apple']]];
-const SERVE={paneer:50,chana:30,peanut:30,soyac:30};
+const SERVE={paneer:50,chana:30,peanut:30,soyac:30,tofu:50,chickent:100,fishg:100};
+const GIVES={vegan:[['soyac','tofu','dal','chana','soymilk','lobia'],['ragi','soymilk','tofu','til','saag'],null,null],non:[['chickent','egg','fishg','dal','curd','paneer'],null,['egg','chickenc','saag','chole','ragi','rajma'],null],
+ egg:[['egg','soyac','paneer','dal','curd','milk'],null,['egg','soya','saag','chole','rajma','ragi'],null]};
+const gives=(p,j,list)=>(GIVES[diet(p)]||[])[j]||list;
 const serve=k=>SERVE[k]||1;
 const nutr=q=>Object.entries(q).reduce((t,[k,v])=>F[k]?[t[0]+F[k][4]*v,t[1]+MIN[k][0]*v,t[2]+MIN[k][1]*v,t[3]+F[k][5]*v]:t,[0,0,0,0]);
 function planOf(p,d,i,m){const o=planFor(p,m&&m.dish!=null?m.dish:d,i);for(const [k,v] of Object.entries((m&&m.p)||{})){o[k]=(o[k]||0)+v;if(!o[k])delete o[k]}return o}
 const parse=str=>{const o={};str.split(' ').forEach(x=>{const [k,v]=x.split(':');o[k]=+v.split(',')[TYPES.indexOf(T(who2))]});return o};
 let who2='kid';
-function planFor(p,d,i){who2=p;const o=parse(PLAN[i][i?d:0]);for(const k in o)if(!o[k])delete o[k];if(i===4&&T(p)==='kid')o.milk=(o.milk||0)+.5;return o}
+/* vegan: the same week with plant foods in place of dairy */
+const SWAP={milk:'soymilk',curd:'soycurd',paneer:'tofu',chaas:'nimbu',kadhi:'lobia',raita:'soycurd',proti:'tofuroti',yog:'soyyog',wrap:'tofuwrap'};
+const vegan=str=>str.split(' ').map(x=>{const [k,v]=x.split(':');return (SWAP[k]||k)+':'+v}).join(' ');
+const VNAME=t=>t.replace('hummus or hung-curd dip','hummus').replace('tofu or paneer','tofu').replace('Kadhi','Lobia curry').replace(/paneer/g,'tofu').replace(/Paneer/g,'Tofu').replace('buttermilk','lemon water').replace('Fruit yoghurt (curd','Fruit soy yoghurt (soy curd').replace(/\bcurd\b/g,'soy curd').replace('soy soy','soy').replace(/\bmilk\b/g,'soy milk');
+/* non-vegetarian: egg, chicken or fish on some days; eggetarians get the egg dishes. 'slot-day': [dish, picture, child,man,woman plan] */
+const NON={
+'1-1':['Masala omelette, toast and fruit','🍳','omelette:1,2,2 bread:1,2,2 fruit:1,1,1'],
+'1-3':['Egg bhurji with roti + curd','🍳','bhurji:1,3,2 roti:1,2,1.5 curd:.5,1,1'],
+'1-5':['Vegetable dalia upma + boiled eggs','🥚','dalia:1,1.5,1 egg:1,2,2'],
+'2-0':['Chicken curry, roti, salad, curd','🍗','roti:2,3,2 chickenc:1,1.5,1 sabzi:.5,1,1 salad:.5,1,1.5 curd:.5,1,.5'],
+'2-2':['Grilled chicken, roti, sautéed veg, dal','🍗','roti:2,3,2 chickent:60,120,100 sabzi:1,1,1 dal:.5,1,1 salad:.5,1,1'],
+'2-4':['Fish curry, rice, vegetable, salad','🐟','rice:1,1.5,.75 fishc:1,1.5,1 sabzi:1,1,1 salad:.5,1,1'],
+'3-0':['Boiled egg + fruit','🥚','egg:1,2,1 banana:1,0,0 apple:0,1,1'],
+'3-6':['Chicken tikka + fruit','🍗','chickent:40,80,60 fruit:1,1,1'],
+'4-1':['Egg curry, roti, sautéed beans','🥚','roti:1.5,2,1.5 eggcurry:.5,1,1 sabzi:1,1,1'],
+'4-3':['Chicken soup + grilled chicken, roti','🍲','csoup:1,1,1 chickent:50,100,80 roti:1.5,2,1.5 salad:.5,1,1'],
+'4-5':['Homemade chicken wrap (family treat night)','🌯','cwrap:1,2,1.5']};
+const EGGONLY={'2-3':['Egg curry, rice or roti, kachumber','🥚','roti:2,3,2 eggcurry:.5,1,1 salad:.5,1,1 curd:.5,1,1']};
+const eggOnly=str=>str.split(' ').every(x=>{const k=x.split(':')[0];return !NONVEG.has(k)||EGGS.has(k)});
+const swapped=(p,i,d)=>{const x=NON[i+'-'+d];return diet(p)==='non'?x:diet(p)==='egg'?EGGONLY[i+'-'+d]||(x&&eggOnly(x[2])?x:null):null};
+function planFor(p,d,i){who2=p;const own=swapped(p,i,d),vg=diet(p)==='vegan',str=own?own[2]:PLAN[i][i?d:0],o=parse(vg?vegan(str):str);for(const k in o)if(!o[k])delete o[k];if(i===4&&T(p)==='kid'){const m=vg?'soymilk':'milk';o[m]=(o[m]||0)+.5}return topUp(p,i,o)}
+/* every meal is topped up to its share of the day's need, so any mix of dishes still meets the whole day.
+   BOOST: per meal, food and the most of it to add at first */
+/* share of each meal in the day's [protein, calcium, iron, fibre], close to what the dishes give by themselves */
+const SHARE=[[.05,.04,.07,.07],[.24,.28,.21,.18],[.33,.33,.35,.35],[.1,.11,.08,.17],[.28,.24,.29,.23]];
+const BOOST=['milk:1 soymilk:1 til:1 dates:2 fig:2 almond:3 pumpkin:2',
+ 'milk:1 soymilk:1 curd:1 soycurd:1 til:1 egg:1 guava:1 paneer:50 tofu:80 ragi:1 soyac:10',
+ 'saag:1 kalachana:1 ragi:2 soyac:20 curd:1 soycurd:1 beet:1 tofu:100 paneer:50 dal:1 egg:2 chickent:60 mutton:.5',
+ 'chana:30 til:1 guava:1 milk:1 soymilk:1 rajgira:1 fig:2 egg:1',
+ 'saag:1 soyac:20 kalachana:1 ragi:2 tofu:100 paneer:50 kalachana:1 milk:1 soymilk:1 egg:2 chickent:60 fishg:60'].map(x=>x.split(' ').map(y=>{const [k,v]=y.split(':');return [k,+v]}));
+function topUp(p,i,o){
+ const goal=need(p).map((v,j)=>v*SHARE[i][j]),have=nutr(o),base={...o},added={},list=BOOST[i].filter(([k])=>eats(p,k));
+ const spare=['til','saag','kalachana','ragi','soyac',diet(p)==='vegan'?'soymilk':'milk','chana'].map(k=>[k,1e9]);
+ for(let n=0;n<600&&have.some((v,j)=>v<goal[j]);n++){
+  const pickFrom=set=>{let best=null,top=0;for(const [k,cap] of set){const step=F[k][6];if((added[k]||0)+step>cap+1e-9)continue;
+    const gain=nutr({[k]:step});let cover=0;gain.forEach((g,j)=>{if(have[j]<goal[j])cover+=Math.min(g,goal[j]-have[j])/goal[j]});
+    const score=cover/(F[k][3]*step+5);if(score>top){top=score;best=k}}return best};
+  const k=pickFrom(list)||pickFrom(spare);if(!k)break;
+  const step=F[k][6];added[k]=(added[k]||0)+step;o[k]=num((o[k]||0)+step);nutr({[k]:step}).forEach((g,j)=>have[j]+=g);
+ }
+ /* adults: take out calories the meal does not need for these four targets, keeping at least half of each planned food */
+ while(fam[p].age>=18){
+  let best=null,top=0;for(const k in o){const step=F[k][6],kcal=F[k][3]*step;if(kcal<=top||o[k]-step<(base[k]||0)/2-1e-9)continue;
+   if(nutr({[k]:step}).every((g,j)=>g===0||have[j]-g>=goal[j])){top=kcal;best=k}}
+  if(!best)break;const step=F[best][6];o[best]=num(o[best]-step);nutr({[best]:step}).forEach((g,j)=>have[j]-=g);if(o[best]<=0)delete o[best];
+ }
+ return o;
+}
 const mins=a=>parseInt(a.slice(a.lastIndexOf(',')+1));
 const $=id=>document.getElementById(id);
 const el=(t,txt,c)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;if(c)e.className=c;return e};
@@ -402,7 +475,7 @@ let who='',date=iso(new Date()),logs={},db=null,ready=false,chain=Promise.resolv
 try{who=localStorage.who||''}catch(e){}
 const dayOf=()=>dow(new Date(date+'T12:00'));
 const log=(p,dt)=>logs[dt+'_'+p]||{};
-function menu(d,i){return i===0?EARLY[0]:[B,L,S,D][i-1][d]}
+function menu(d,i,p=who){if(i===0)return diet(p)==='vegan'?[VNAME(EARLY[0][0])]:EARLY[0];const own=swapped(p,i,d),row=[B,L,S,D][i-1][d];return own?[own[0]]:diet(p)==='vegan'?[VNAME(row[0])]:row}
 
 const sum=a=>(a||[]).reduce((n,x)=>n+(x.m||0),0);
 const actMin=(l,p,d,i)=>{const c=(l.acts||{})['a'+i]||{};return c.min!=null?c.min:c.done?mins(ACT[T(p)][d][i]):0};
@@ -438,7 +511,7 @@ function status(t){$('status').textContent=t}
 
 const PIC=[['🥞','🍚','🍘','🥞','🫓','🥣','🍕'],['🍛','🫘','🥬','🧆','🍲','🍚','🫓'],['🍌','🥜','🍓','🌱','🍊','🥕','🧀'],['🥘','🍳','🥕','🍅','🫑','🌯','🥗']];
 const MOVE=[['🚴🤸','⚽🐸','🏊🧘','🏸🪢','🚴🏃','🏅🚶','🌳🤸'],['🚶🏋️','🚴🧘','🏋️🚶','🚶💪','🏋️🚶','🏅🤸','🚶😌'],['🚶🏋️','🧘🚶','🏋️🚶','💃💪','🏋️🤸','🏊🧘','🚶😌']];
-const pic=(i,d)=>i===0?'🥛':PIC[i-1][d];
+const pic=(i,d)=>{const own=swapped(who,i,d);return own?own[1]:i===0?'🥛':PIC[i-1][d]};
 const emo=(i,d)=>{const a=[...new Intl.Segmenter().segment(MOVE[TYPES.indexOf(T(who))][d])].map(x=>x.segment);return a[i]};
 const open={};
 function ring(p,v){const r=el('div',null,'ring');r.style.setProperty('--v',v);r.append(el('b',[...fam[p].name].slice(0,2).join('')));return r}
@@ -471,13 +544,14 @@ function chips(list,fmt,fn){const r=el('div',null,'row');list.forEach((x,i)=>{co
 function adder(hint,fn){const x=note('',hint,v=>{v=v.trim();if(v){x.value='';x.blur();fn(v)}});return x}
 let pick='',pickCat='g';
 function picker(add,typed,q){
+ if(pickCat==='e'&&diet(who)!=='non'&&diet(who)!=='egg')pickCat='g';
  const box=el('div',null,'picker'),find=el('input'),tabs=el('div',null,'cats'),grid=el('div',null,'foods');
  find.type='text';find.placeholder='🔍 Search all foods';find.setAttribute('aria-label','Search all foods');
  const show=()=>{const t=find.value.trim().toLowerCase();
   [...grid.children].forEach(x=>x.hidden=t?!x.dataset.name.includes(t):x.dataset.cat!==pickCat);
   [...tabs.children].forEach(x=>x.classList.toggle('on',!t&&x.dataset.cat===pickCat))};
- Object.entries(CAT).forEach(([id,[icon,label]])=>{const x=el('button',icon+' '+label);x.dataset.cat=id;x.onclick=()=>{pickCat=id;find.value='';show()};tabs.append(x)});
- Object.entries(F).forEach(([k,v])=>{const x=btn('',false,()=>{document.activeElement.blur();add(k)});
+ Object.entries(CAT).filter(([id])=>id!=='e'||diet(who)==='non'||diet(who)==='egg').forEach(([id,[icon,label]])=>{const x=el('button',icon+' '+(id==='d'&&diet(who)==='vegan'?'Soy & dairy-free':id==='e'&&diet(who)==='egg'?'Egg':label));x.dataset.cat=id;x.onclick=()=>{pickCat=id;find.value='';show()};tabs.append(x)});
+ Object.entries(F).filter(([k])=>eats(who,k)).forEach(([k,v])=>{const x=btn('',false,()=>{document.activeElement.blur();add(k)});
   x.dataset.cat=GROUP[k];x.dataset.name=v[1].toLowerCase();
   x.append(el('span',v[0],'fi'),el('b',v[1]),el('small',v[6]+' '+v[2]+(q[k]?' · added '+q[k]:'')));grid.append(x)});
  find.oninput=show;
@@ -520,8 +594,8 @@ function needs(l,d,adult,day){
  t.append(el('b','🎯 '+fam[who].name+': daily need'));
  if(adult)t.append(el('div','🔥 Eaten '+r(day[0])+' kcal (no calorie target to chase)','mute'));
  const sel=el('select');sel.setAttribute('aria-label','Meal to add foods to');SLOTS.forEach((n,i)=>{const o=el('option','➕ Add to: '+n);o.value=i;sel.append(o)});sel.value=addTo;sel.onchange=()=>{addTo=+sel.value};t.append(sel);
- NUT.forEach(([icon,name,u,list],j)=>{
-  const box=el('details',null,'need');box.open=!!openN[j];box.ontoggle=()=>{openN[j]=box.open};
+ NUT.forEach(([icon,name,u,usual],j)=>{
+  const list=gives(who,j,usual),box=el('details',null,'need');box.open=!!openN[j];box.ontoggle=()=>{openN[j]=box.open};
   const sum1=el('summary',icon+' '+name+' · need '+N[j]+' '+u);
   const line=(label,v)=>{const x=el('div',null,'lead3'),bar=el('div',null,'bar'),f=el('i');f.style.width=Math.min(100,v/N[j]*100)+'%';f.style.background=v>=N[j]*.9?'var(--ok)':'#e0a020';bar.append(f);x.append(el('span',label),bar,el('span',String(r(v))));return x};
   sum1.append(line('Plan',P1[j]),line('Eaten',E[j]));box.append(sum1,el('div','What gives it (tap to plan):','mute'));
@@ -532,14 +606,16 @@ function needs(l,d,adult,day){
  const done=!!((l.meals||{}).m4||{}).q,basis=done?E:P1,next=new Date(date+'T12:00');next.setDate(next.getDate()+1);const nd=iso(next);
  c.append(el('b','🌙 Day-end check'),el('div',done?'Based on what was eaten ('+logged+' of 5 meals logged).':'Dinner not logged yet, so this shows gaps in the plan.','mute'));
  let gaps=0;
- NUT.forEach(([icon,name,u,list],j)=>{
-  const gap=N[j]-basis[j];if(gap<N[j]*.1)return;gaps++;
+ NUT.forEach(([icon,name,u,usual],j)=>{
+  const list=gives(who,j,usual),gap=N[j]-basis[j];if(gap<(done?N[j]*.1:.5))return;gaps++;
   c.append(el('div',icon+' '+name+' short by '+r(gap)+' '+u,'effect'));
   const w=el('div',null,'row');list.slice(0,3).forEach(k=>{const n=Math.min(2,Math.max(1,Math.ceil(gap/nutr({[k]:serve(k)})[j]))),q=num(n*serve(k));
    w.append(btn((done?'Tomorrow: ':'Add: ')+F[k][0]+' '+F[k][1]+' '+q+' '+F[k][2],false,()=>addPlan(done?3:addTo,k,q,done?nd:date)))});
   c.append(w);
-  if(j===2)c.append(el('div','🍋 Add lemon or guava to iron foods; keep milk for another time of day.','mute'));
+  if(j===2)c.append(el('div','🍋 Add lemon or guava to iron foods; keep milk and other calcium foods for another time of day.','mute'));
  });
+ if(diet(who)==='vegan')c.append(el('div','🌱 Vegans: get vitamin B12 from fortified foods or a supplement, and choose calcium-fortified soy milk. Ask a doctor, especially for children.','mute'));
+ if(N[2]>=25)c.append(el('div','🩸 This iron target is high. The plan adds iron-rich foods to reach it; ask a doctor about checking iron levels.','mute'));
  if(!gaps)c.append(el('div','✅ All targets met. Well done!','effect'));
 }
 function render(){
@@ -549,12 +625,13 @@ function render(){
  board();scorecard();junkCard();
  const f=document.activeElement;if(f&&f.matches('input[type=text]'))return;
  const pi=P.indexOf(who),d=dayOf(),l=log(who,date),adult=T(who)!=='kid';
+ $('dietlab').textContent=DIETS[diet(who)];
  const day=[0,0,0],goal=[0,0,0];
  $('meals').textContent='';
  SLOTS.forEach((n,i)=>{
   const m=menu(d,i),cur=(l.meals||{})['m'+i]||{},pl=planOf(who,d,i,cur),key='m'+i,dish=cur.dish!=null?cur.dish:d;
   const q=cur.q||(cur.s==='plan'?pl:{}),logged=!!cur.q||cur.s==='plan';
-  const c=tile(pic(i,dish),i===0?'Nuts'+(adult?'':' & milk'):menu(dish,i)[0],n);
+  const c=tile(pic(i,dish),i===0?'Nuts'+(adult?'':diet(who)==='vegan'?' & soy milk':' & milk'):menu(dish,i)[0],n);
   if(i){const sw=el('select',null,'swap');sw.disabled=!ready;sw.setAttribute('aria-label','Change '+n+' dish');DAYS.forEach((x,j)=>{const o=el('option','🔄 '+menu(j,i)[0]);o.value=j;sw.append(o)});sw.value=dish;sw.onchange=()=>{const v=+sw.value;sw.blur();save({meals:{[key]:{dish:v}}})};c.append(sw)}
   [...new Set([...Object.keys(pl),...Object.keys(q).filter(k=>q[k]>0)])].sort((a,b)=>Object.keys(CAT).indexOf(GROUP[a])-Object.keys(CAT).indexOf(GROUP[b])).forEach(k=>{
    const [icon,name,unit,,,,step]=F[k],cat=CAT[GROUP[k]][1];
@@ -609,12 +686,12 @@ function family(){
  const f=$('mlist');f.textContent='';
  $('mtitle').textContent=P.length?'👨‍👩‍👧 Family members ('+P.length+')':'👋 Welcome. Add the first person in your family';
  P.forEach(p=>{const m=fam[p],r=el('div',null,'mem'),n=need(p),name=el('b',m.name);name.style.color=hue(p);
-  r.append(name,el('div',m.age+' yrs · '+(m.sex==='m'?'male':'female')+' · '+m.h+' cm · '+m.w+' kg','mute'),el('div','Daily need: '+n[0]+' g protein · '+n[1]+' mg calcium · '+n[2]+' mg iron · '+n[3]+' g fibre','mute'));
+  r.append(name,el('div',m.age+' yrs · '+(m.sex==='m'?'male':'female')+' · '+m.h+' cm · '+m.w+' kg · '+DIETS[diet(p)],'mute'),el('div','Daily need: '+n[0]+' g protein · '+n[1]+' mg calcium · '+n[2]+' mg iron · '+n[3]+' g fibre','mute'));
   if(asking===p){const w=el('div',null,'warn'),row=el('div',null,'row');
    w.setAttribute('role','alert');w.append(el('b','⚠️ Delete '+m.name+'?'),el('div',db.warn||'Their details and every day they logged will be removed for the whole family. This cannot be undone.'));
    const yes=btn('🗑️ Yes, delete '+m.name,false,()=>removeMember(p)),no=btn('Keep',false,()=>{asking='';family()});yes.className='danger';row.style.marginTop='8px';row.append(yes,no);w.append(row);r.append(w)}
   else{const row=el('div',null,'row');row.style.marginTop='6px';
-   row.append(btn('✏️ Edit',false,()=>{editing=p;for(const k of ['name','age','sex','h','w'])form.elements[k].value=m[k];formMode();form.scrollIntoView({block:'center'})}),btn('🗑️ Delete',false,()=>{asking=p;family()}));r.append(row)}
+   row.append(btn('✏️ Edit',false,()=>{editing=p;for(const k of ['name','age','sex','h','w'])form.elements[k].value=m[k];form.elements.diet.value=m.diet||'veg';formMode();form.scrollIntoView({block:'center'})}),btn('🗑️ Delete',false,()=>{asking=p;family()}));r.append(row)}
   f.append(r)});
  $('fsave').disabled=!ready;
 }
@@ -625,7 +702,7 @@ function saveMember(id,value){return db.doc('config/family').set(db.merges?{[id]
 form.onsubmit=e=>{e.preventDefault();if(!ready)return;
  const v=Object.fromEntries(new FormData(form)),name=v.name.trim();if(!name)return;
  const id=fam[editing]?editing:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
- const m={name,age:Math.floor(+v.age),sex:v.sex,h:+v.h,w:+v.w,added:fam[id]?fam[id].added:Date.now(),u:Date.now()};
+ const m={name,age:Math.floor(+v.age),sex:v.sex,diet:v.diet,h:+v.h,w:+v.w,added:fam[id]?fam[id].added:Date.now(),u:Date.now()};
  setFamily({...fam,[id]:m});if(!editing)who=id;editing='';form.reset();formMode();document.activeElement.blur();render();
  saveMember(id,m).then(()=>status('✅ '+name+' saved')).catch(()=>status('⚠️ Not saved. Check your connection.'));
 };
@@ -728,7 +805,7 @@ function person(m){
  const u=+m.u||+m.added||0;
  if(m.gone)return {gone:true,u};
  const age=+m.age;if(!(age>=4&&age<=100)||!(+m.w>0))return null;
- return {name:String(m.name||'?').slice(0,20),age:Math.floor(age),sex:m.sex==='m'?'m':'f',h:+m.h||0,w:+m.w,added:+m.added||u,u};
+ return {name:String(m.name||'?').slice(0,20),age:Math.floor(age),sex:m.sex==='m'?'m':'f',diet:['vegan','non','egg'].includes(m.diet)?m.diet:'veg',h:+m.h||0,w:+m.w,added:+m.added||u,u};
 }
 function takeIn(d){
  const all={...fam};
@@ -794,7 +871,7 @@ function linkCard(c,started){
  const send=btn('📤 Send family update',async()=>{
   if(!P.length){status('Add a person first.');return}
   const url=await invite();out.value=url;out.parentNode.style.display='block';
-  if(navigator.share){try{await navigator.share({title:'Family Health League',text:'Family update (code '+myCode()+')',url})}catch(e){}}
+  if(navigator.share){try{await navigator.share({title:'Fork Stars',text:'Family update (code '+myCode()+')',url})}catch(e){}}
   else{copy(out);status('📋 Link copied. Paste it to your family.')}
  });
  row.append(send);
